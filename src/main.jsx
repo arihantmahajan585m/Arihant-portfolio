@@ -5,6 +5,7 @@ import {initial,colors,safeLink,assetLink} from './data.js';
 import './styles.css';
 const Scene=lazy(()=>import('./Scene.jsx'));
 import Certificates from './Certificates.jsx'
+import {Highlights} from './ResumeHero.jsx'
 import HeroImage from './HeroImage.jsx'
 import {artFor} from './data.js'
 import {readPortfolio,savePortfolio} from './storage.js'
@@ -140,8 +141,9 @@ function App(){
  <div className="hero-actions"><a className="button primary" href="#projects">Explore projects</a><a href="#resume" className="button secondary"><FileText size={18}/>View resume</a></div>
  <div className="hero-meta"><Socials p={p}/>{p.location&&<span><MapPin size={17}/>{p.location}</span>}</div>
  </div>
- <HeroImage projects={data.projects} select={setSelected} profile={p} paused={paused} setPaused={changeMotion} edit={editable?()=>setEditor('hero'):null}/>
+ <HeroImage profile={p} paused={paused} setPaused={changeMotion} edit={editable?()=>setEditor('hero'):null}/>
  </div></section>
+ <Highlights profile={p} projects={data.projects} select={setSelected}/>
  <Work edit={editable?setEditor:null} data={data} select={setSelected} filter={filter} choose={setFilter}/>
  <Certificates items={data.certificates} edit={editable?setEditor:null}/>
  <About data={data}/><ContactSection p={p}/>
