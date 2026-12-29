@@ -139,7 +139,7 @@ function App(){
  <div className="hero-actions"><a className="button primary" href="#projects">Explore projects</a><a href="#resume" className="button secondary"><FileText size={18}/>View resume</a></div>
  <div className="hero-meta"><Socials p={p}/>{p.location&&<span><MapPin size={17}/>{p.location}</span>}</div>
  </div>
- <HeroImage profile={p} paused={paused} setPaused={changeMotion} edit={editable?()=>setEditor('hero'):null}/>
+ <HeroImage projects={data.projects} select={setSelected} profile={p} paused={paused} setPaused={changeMotion} edit={editable?()=>setEditor('hero'):null}/>
  </div></section>
  <Work edit={editable?setEditor:null} data={data} select={setSelected} filter={filter} choose={setFilter}/>
  <About data={data}/><ContactSection p={p}/>

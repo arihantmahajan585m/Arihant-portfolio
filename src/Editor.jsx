@@ -101,7 +101,7 @@ export default function Editor({initialTab,data,onClose,onSave,Modal}){
     <nav className="studio-nav" aria-label="Editing tools">{tabs.map(([key,Icon,name])=><button key={key} disabled={!!busy} className={tab===key?'active':''} aria-pressed={tab===key} onClick={()=>navigate(key)}><Icon size={18}/>{name}<ChevronRight size={16}/></button>)}</nav>
     <div className="studio-content" ref={scroll}>
     <fieldset disabled={!!busy}>
-     {tab==='hero'&&<HeroSettings p={p} change={profile} picker={imagePicker}/>}
+     {tab==='hero'&&<HeroSettings projects={projects} p={p} change={profile} picker={imagePicker}/>}
      {tab==='profile'&&<>
        <h3>Profile settings</h3>
        <div className="photo-edit"><div className="avatar big">{assetLink(p.photo)?<img src={assetLink(p.photo)} alt="Your profile"/>:p.name.split(' ').filter(Boolean).slice(0,2).map(x=>x[0]).join('')}</div><div>{imagePicker(p.photo?'Replace photo':'Upload profile photo',([j])=>profile('photo',j.url))}{p.photo&&<button className="text-btn" onClick={()=>profile('photo','')}>Remove</button>}<p className="help">Square image, up to 10 MB</p></div></div>

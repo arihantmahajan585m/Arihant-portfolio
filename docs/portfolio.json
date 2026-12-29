@@ -13,11 +13,16 @@
     "availability": "Open to opportunities",
     "achievement": "1st Place · National AI Hackathon 2026",
     "heroImage": "/api/media/5fcad1d4-8562-4fca-9b2a-48945fc8b4a6.jpg",
-    "heroSource": "neural",
+    "heroSource": "highlights",
     "heroFit": "contain",
     "heroX": 50,
     "heroY": 50,
-    "heroZoom": 100
+    "heroZoom": 100,
+    "impactTitle": "30% lower latency",
+    "impactContext": "RAG retrieval at Capabl",
+    "awardTitle": "2× Hackathon Winner",
+    "highlightProjectA": "legitsiq",
+    "highlightProjectB": "nirgrantha"
   },
   "domains": [
     "Agentic AI",
