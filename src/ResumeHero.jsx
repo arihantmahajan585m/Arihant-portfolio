@@ -6,6 +6,7 @@ import './resume-hero.css'
 export default function ResumeHero({profile,projects=[],select,paused,setPaused,preview=false}){
  const photo=assetLink(profile.photo)
  const paper=assetLink(profile.paperUrl)
+ const certificates=[['WIT',assetLink(profile.witCertificate)],['iCreate',assetLink(profile.icreateCertificate)]].filter(([,url])=>url)
  const maskId='portrait-'+React.useId().replace(/[^a-z0-9_-]/gi,'')
  const featured=[profile.highlightProjectA,profile.highlightProjectB]
    .filter((id,i,ids)=>id && ids.indexOf(id)===i)
@@ -31,7 +32,7 @@ export default function ResumeHero({profile,projects=[],select,paused,setPaused,
    <div className="resume-portrait">
     {photo&&profile.portraitTint&&<svg width="0" height="0" aria-hidden="true" style={{position:'absolute'}}>
      <defs><filter id={maskId} colorInterpolationFilters="sRGB">
-      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -4 -10 -4 0 17.9"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -4 -10 -4 17.9 0"/>
      </filter></defs>
     </svg>}
     {photo?<img alt={profile.name} src={photo} style={profile.portraitTint?{filter:'url(#'+maskId+')'}:undefined} fetchPriority={preview?'auto':'high'} decoding="async" />:
@@ -49,11 +50,16 @@ export default function ResumeHero({profile,projects=[],select,paused,setPaused,
        <button key={p.id} type="button" aria-label={'Open '+p.name+' case study'} onClick={()=>select(p)}>{p.name}<ArrowUpRight aria-hidden="true"/></button>)}</div>}
     </div>
    </div>}
-   {profile.paperTitle&&<Metric className="resume-proof resume-research" href={preview?undefined:paper||'#resume'} target={!preview&&paper?'_blank':undefined} rel="noreferrer" title={preview?undefined:paper?'View research paper':'See Awards and Research on my résumé'}>
+   {profile.paperTitle&&<div className="resume-proof resume-research">
     <span className="proof-icon paper-icon"><BookOpen aria-hidden="true"/></span>
-    <span className="proof-lines"><strong>{profile.paperStatus||'Research paper'}</strong><span>{profile.paperTitle}</span></span>
-    <ArrowUpRight aria-hidden="true" className="proof-arrow"/>
-   </Metric>}
+    <div className="proof-lines">
+     <Metric className="paper-heading" href={preview?undefined:paper||'#resume'} target={!preview&&paper?'_blank':undefined} rel="noreferrer" title={preview?undefined:paper?'View research paper':'See Awards and Research on my résumé'}>
+      <strong>{profile.paperStatus||'Research paper'}</strong><ArrowUpRight aria-hidden="true" className="proof-arrow"/>
+     </Metric>
+     <span>{profile.paperTitle}</span>
+     {!!certificates.length&&<div className="proof-links">{certificates.map(([name,url])=>preview?<span key={name}>{name}</span>:<a key={name} href={url} target="_blank" rel="noreferrer" aria-label={name+' presentation certificate'}>{name}<ArrowUpRight aria-hidden="true"/></a>)}</div>}
+    </div>
+   </div>}
    {!preview&&<button type="button" className="pause proof-pause" onClick={e=>{reset(e);setPaused(!paused)}} aria-label={paused?'Play animation':'Pause animation'}>{paused?<Play size={15} fill="currentColor"/>:<Pause size={15} fill="currentColor"/>}</button>}
  </div>
 }
