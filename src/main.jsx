@@ -144,7 +144,7 @@ function App(){
  <Work edit={editable?setEditor:null} data={data} select={setSelected} filter={filter} choose={setFilter}/>
  <About data={data}/><ContactSection p={p}/>
  </main>}
- <footer className="site-footer"><div className="wrap footer-inner"><Brand p={p}/><div>{editable&&<button className="text-btn" onClick={()=>setEditor('profile')}><Settings size={17}/>Edit portfolio</button>}{!editable&&<button className="text-btn" onClick={()=>setAuth(true)}>Owner sign in</button>}<a className="text-btn" href="#home">Home</a></div></div></footer>
+ <footer className="site-footer"><div className="wrap footer-inner"><Brand p={p}/><div>{editable&&<button className="text-btn" onClick={()=>setEditor('profile')}><Settings size={17}/>Edit portfolio</button>}<a className="text-btn" href="#home">Home</a></div></div></footer>
  {selected&&<ProjectDetail p={selected} onClose={()=>setSelected(null)} motion={!paused}/>}
  {auth&&!editable&&<SignIn Modal={Modal} close={()=>{setAuth(false);history.replaceState(null,'',location.pathname)}} done={content=>{setData(content);setAuth(false);setEditable(true);setEditor('profile');setFilter('')}}/>}
  {editable&&editor&&<Suspense fallback={<div className="toast">Opening editor…</div>}><Editor Modal={Modal} initialTab={editor} data={data} onClose={()=>setEditor('')} onSave={save}/></Suspense>}
