@@ -73,8 +73,10 @@
       "visual": "network",
       "color": "#6f45cf",
       "achievement": "",
-      "images": [],
-      "video": "",
+      "images": [
+        "/api/media/1864bece-5ba4-453b-beab-ccb78596fe80.jpg"
+      ],
+      "video": "https://drive.google.com/file/d/1xFgn699GQpH9pef4-NyBCNmu-J0zNDTD/view",
       "links": [
         {
           "label": "GitHub",
