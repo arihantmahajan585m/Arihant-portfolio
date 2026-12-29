@@ -13,7 +13,7 @@ The project uses a standard GitHub-hosted runner in a public repository. No AWS 
 
 ## Edit your portfolio
 
-Visit the deployed site in its own browser tab and click **Owner sign in** in the footer (or add #settings to the site URL).
+Open the owner editor directly using the portfolio URL with `#settings`. Public visitors have no editor link or edit controls; the editor requires verified owner credentials.
 1. Create a short-lived fine-grained GitHub token for **Only select repositories → Arihant-portfolio** with **Contents → Read and write**. Leave other optional permissions off.
 2. Enter it only in the actual portfolio's owner dialog. It is sent directly to GitHub and kept in memory for the active session only. Never share the token, commit it, or paste it in a chat.
 3. Manage profile settings and the home image, project domains, thumbnails, galleries, video links, and resume PDF.
