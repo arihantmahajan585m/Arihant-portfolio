@@ -16,7 +16,7 @@ export function logout(){
  files.clear()
 }
 export function references(data){
- return new Set([data.profile.photo,data.profile.heroImage,data.resume.pdf,...data.projects.flatMap(p=>[p.thumbnail,...(p.images||[])])].filter(s=>typeof s==='string'&&mediaKey.test(s)))
+ return new Set([data.profile.photo,data.profile.heroImage,data.resume.pdf,...(data.certificates||[]).map(c=>c.file),...data.projects.flatMap(p=>[p.thumbnail,...(p.images||[])])].filter(s=>typeof s==='string'&&mediaKey.test(s)))
 }
 async function api(path,method='GET',data){
  if(!access||!allowedOrigin())throw Error('Sign in again to save. Keep a copy of your draft first.')

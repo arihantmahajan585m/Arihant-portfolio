@@ -1,15 +1,17 @@
 import React,{useState} from 'react'
 import {Download,ExternalLink,FileText,Image,Upload} from 'lucide-react'
 import {assetLink} from './data.js'
+import {certificateError} from './certificates.js'
 import {stageFile} from './github.js'
 const ownMedia=s=>typeof s==='string'&&/^\/api\/media\/[a-f0-9-]+\.[a-z0-9]+$/.test(s)
 const clone=o=>JSON.parse(JSON.stringify(o))
 function mediaUrls(content){
-  return [...new Set([content.profile.photo,content.profile.heroImage,content.resume.pdf,...content.projects.flatMap(p=>[p.thumbnail,...(p.images||[])])].filter(ownMedia))]
+  return [...new Set([content.profile.photo,content.profile.heroImage,content.resume.pdf,...(content.certificates||[]).map(c=>c.file),...content.projects.flatMap(p=>[p.thumbnail,...(p.images||[])])].filter(ownMedia))]
 }
 function convert(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Could not read media.'));reader.readAsDataURL(blob)})}
 export function validate(content){
   if(!content||typeof content.profile?.name!=='string'||!content.profile.name.trim()||!content.resume||!Array.isArray(content.projects)||!Array.isArray(content.domains))throw Error('This file does not contain valid portfolio data.')
+  if(content.certificates!==undefined&&(!Array.isArray(content.certificates)||content.certificates.some(certificateError)||new Set(content.certificates.map(c=>c.id)).size!==content.certificates.length))throw Error('A certificate in the backup is invalid.')
   if(content.projects.some(p=>typeof p.name!=='string'||typeof p.id!=='string'||!Array.isArray(p.images)||!Array.isArray(p.links)))throw Error('A project in the backup is invalid.')
   if(JSON.stringify(content).length>500000)throw Error('Portfolio text is too large.')
   return content
@@ -51,13 +53,14 @@ export default function Backup({data,onRestore,dirty,working}){
       }
       const replace=s=>replacements.get(s)||s
       content.profile.photo=replace(content.profile.photo);content.profile.heroImage=replace(content.profile.heroImage||'');content.resume.pdf=replace(content.resume.pdf)
+      if(content.certificates)content.certificates=content.certificates.map(c=>({...c,file:replace(c.file||'')}))
       content.projects=content.projects.map(p=>({...p,thumbnail:replace(p.thumbnail||''),images:p.images.map(replace)}))
       onRestore(content);notice('Backup imported to the draft. Click Save changes to finish.')
     }catch(e){notice(e.message,true)}finally{setBusy(false)}
   }
   return <>
     <h3>Back up & restore</h3>
-    <p className="help">Download your saved profile, projects, résumé and all uploaded media together. Use the same backup when moving to another hosting provider.</p>
+    <p className="help">Download your saved profile, projects, certificates, résumé and all uploaded media together. Use the same backup when moving to another hosting provider.</p>
     {dirty&&<p className="help">Your draft has unsaved changes. A backup includes the last saved version.</p>}
     <div className="link-list">
       <button className="button primary" onClick={backup} disabled={busy||working}><Download size={16}/> Download backup</button>

@@ -1,8 +1,10 @@
 import React,{useEffect,useState,useRef} from 'react'
-import {Contact,Folder,FileText,Download,Plus,X,Pencil,Trash2,Upload,Save,Check,ChevronUp,ChevronDown,Layers3,Image,ChevronLeft,ChevronRight,Github,ExternalLink} from 'lucide-react'
+import {Award,Contact,Folder,FileText,Download,Plus,X,Pencil,Trash2,Upload,Save,Check,ChevronUp,ChevronDown,Layers3,Image,ChevronLeft,ChevronRight,Github,ExternalLink} from 'lucide-react'
 import {assetLink,artFor,colors} from './data.js'
 import {sendFile} from './storage.js'
 import {Preview} from './Resume.jsx'
+import {certificateError} from './certificates.js'
+import {CertificateCard} from './Certificates.jsx'
 import Backup from './Backup.jsx'
 import {HeroSettings} from './HeroImage.jsx'
 const imageTypes='image/png,image/jpeg,image/webp,image/gif,image/avif'
@@ -13,14 +15,55 @@ function Field({label,field,object,change,multi=false,placeholder='',type='text'
  const Input=multi?'textarea':'input'
  return <label className="field"><span>{label}</span><Input type={multi?undefined:type} rows={multi?3:undefined} value={object[field]||''} onChange={e=>change(field,e.target.value)} placeholder={placeholder}/></label>
 }
-function FileButton({label,pdf=false,onFile,disabled,multiple=false,primary=false}){
- return <label className={'button file-btn '+(primary?'primary':'secondary')+(disabled?' disabled':'')}><Upload size={16}/>{label}<input type="file" aria-label={label} multiple={multiple} accept={pdf?'application/pdf,.pdf':imageTypes} disabled={disabled} onChange={e=>{const list=Array.from(e.target.files||[]);e.target.value='';if(list.length)onFile(list)}}/></label>
+function FileButton({label,pdf=false,certificate=false,onFile,disabled,multiple=false,primary=false}){
+ return <label className={'button file-btn '+(primary?'primary':'secondary')+(disabled?' disabled':'')}><Upload size={16}/>{label}<input type="file" aria-label={label} multiple={multiple} accept={certificate?imageTypes+',application/pdf,.pdf':pdf?'application/pdf,.pdf':imageTypes} disabled={disabled} onChange={e=>{const list=Array.from(e.target.files||[]);e.target.value='';if(list.length)onFile(list)}}/></label>
 }
 function Order({name,index,count,onMove}){
  return <div className="order">{[-1,1].map(n=><button key={n} className="icon-btn" title={'Move '+name+(n<0?' up':' down')} aria-label={'Move '+name+(n<0?' up':' down')} disabled={index+n<0||index+n>=count} onClick={()=>onMove(n)}>{n<0?<ChevronUp size={16}/>:<ChevronDown size={16}/>}</button>)}</div>
 }
 function validURL(v){if(!v)return true;try{return ['http:','https:'].includes(new URL(v).protocol)}catch{return false}}
 function checkImage(file){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file);const img=new window.Image();img.onload=()=>{URL.revokeObjectURL(url);resolve()};img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Choose a readable image file.'))};img.src=url})}
+function CertificateEditor({items,active,navigate,setItems,upload}){
+ const item=items.find(c=>c.id===active)
+ const open=id=>navigate('certificates',id)
+ function add(){
+  const id=crypto.randomUUID()
+  setItems([...items,{id,title:'',issuer:'',issued:'',file:'',link:''}])
+  open(id)
+ }
+ function change(key,value){
+  setItems(items.map(c=>c===item?{...c,[key]:value}:c))
+ }
+ function remove(){
+  if((item.title||item.file||item.link)&&!confirm('Remove this certificate from your portfolio?'))return
+  setItems(items.filter(c=>c!==item))
+  open('')
+ }
+ if(!item)return <div className="credential-edit">
+  <div className="studio-heading"><h3>Certificates</h3><button className="button primary" onClick={add}><Plus size={16}/>Add certificate</button></div>
+  <p className="help">Upload a PDF or image, or paste a verification link. Saved certificates and files are public. Only share documents you want visitors to see.</p>
+  <div className="manage-projects">{items.map((c,i)=><div key={c.id} className="manage-row">
+   <button className="manage-open" onClick={()=>open(c.id)}><Award size={24}/><span>{c.title||'Untitled certificate'}</span><Pencil size={16}/></button>
+   <Order name={c.title||'certificate'} index={i} count={items.length} onMove={offset=>setItems(move(items,i,offset))}/>
+  </div>)}</div>
+ </div>
+ return <div className="credential-edit">
+  <button className="text-btn" onClick={()=>open('')}><ChevronLeft size={16}/>All certificates</button>
+  <div className="studio-heading"><h3>Certificate details</h3><button className="text-btn danger" onClick={remove}><Trash2 size={16}/>Remove certificate</button></div>
+  <Field label="Certificate title" field="title" object={item} change={change} placeholder="Name of your certificate"/>
+  <div className="field-grid">
+   <Field label="Issued by (optional)" field="issuer" object={item} change={change} placeholder="Organization"/>
+   <Field label="Issue month (optional)" field="issued" object={item} change={change} type="month"/>
+  </div>
+  <Field label="Verification link" field="link" object={item} change={(k,v)=>change(k,v.trim())} type="url" placeholder="https://…"/>
+  <div className="link-list">
+   <FileButton certificate label={item.file?'Replace file':'Upload certificate'} onFile={files=>upload(files,([j])=>change('file',j.url),files[0].type==='application/pdf'||/\.pdf$/i.test(files[0].name))}/>
+   {item.file&&<button className="text-btn danger" onClick={()=>change('file','')}>Remove file</button>}
+  </div>
+  <p className="help">Add a file (image or PDF, up to 10 MB), a verification link, or both. Save changes to publish.</p>
+  {(item.file||assetLink(item.link))&&<div className="credential-preview"><CertificateCard item={{...item,title:item.title||'Certificate preview'}}/></div>}
+ </div>
+}
 export default function Editor({initialTab,data,onClose,onSave,Modal}){
  const options=typeof initialTab==='string'?{tab:initialTab}:initialTab
  const [draft,setDraft]=useState(()=>structuredClone(data)),[tab,setTab]=useState(options.tab)
@@ -74,7 +117,7 @@ export default function Editor({initialTab,data,onClose,onSave,Modal}){
    const result=[]
    for(const f of files){
     if(!f.size||f.size>10*1024*1024)throw Error('Choose a file between 1 byte and 10 MB.')
-    if(pdf){if(!(await f.slice(0,1024).text()).includes('%PDF-'))throw Error('Select a valid PDF résumé.')}
+    if(pdf){if(!(await f.slice(0,1024).text()).includes('%PDF-'))throw Error('Select a valid PDF file.')}
     else{if(!imageTypes.split(',').includes(f.type))throw Error('Choose a PNG, JPG, GIF, WebP or AVIF image.');await checkImage(f)}
     result.push(await sendFile(pdf&&f.type!=='application/pdf'?new File([f],f.name,{type:'application/pdf'}):f))
    }
@@ -87,13 +130,17 @@ export default function Editor({initialTab,data,onClose,onSave,Modal}){
   if(![p.paperUrl,p.witCertificate,p.icreateCertificate].every(validURL)){navigate('hero');setError('Enter full research and certificate links starting with https:// or leave them blank.');return}
   if(p.heroSource==='upload'&&!assetLink(p.heroImage)){navigate('hero');setError('Upload an image or choose the 3D artwork.');return}
   if(p.heroSource==='photo'&&!assetLink(p.photo)){navigate('profile');setError('Upload a profile photo or select 3D artwork under Home image.');return}
+  for(const c of draft.certificates||[]){
+   const message=certificateError(c)
+   if(message){navigate('certificates',c.id);setError(message);return}
+  }
   const invalid=projects.find(q=>!q.name.trim()||!domains.includes(q.domain)||q.thumbnail&&!assetLink(q.thumbnail)||!validURL(q.video)||q.links.some(l=>!l.url.trim()||!validURL(l.url)))
   if(invalid){setSection(invalid.domain);navigate('projects',invalid.id);setError('Enter a project name, choose a section, and complete or remove empty links. Use full URLs starting with https://.');return}
   if(dirty&&!confirm('Publish these changes, including any new uploads, to your public GitHub repository and portfolio?'))return
   setBusy('Saving…');setError('')
   try{await onSave(draft);onClose()}catch(e){setError(e.message)}finally{setBusy('')}
  }
- const tabs=[['profile',Contact,'Profile settings'],['hero',Image,'Home image'],['projects',Layers3,'Project sections'],['resume',FileText,'Résumé'],['backup',Download,'Backup']]
+ const tabs=[['profile',Contact,'Profile settings'],['hero',Image,'Home image'],['projects',Layers3,'Project sections'],['certificates',Award,'Certificates'],['resume',FileText,'Résumé'],['backup',Download,'Backup']]
  const imagePicker=(label,callback,multiple=false)=><FileButton disabled={!!busy} label={label} multiple={multiple} onFile={files=>upload(files,callback)}/>
  return <Modal onClose={close} label="Edit portfolio" wide>
   <div className="studio">
@@ -141,6 +188,7 @@ export default function Editor({initialTab,data,onClose,onSave,Modal}){
        <div className="studio-heading"><h4>Project links</h4><button className="text-btn" onClick={()=>update('links',[...project.links,{label:'',url:''}])}><Plus size={17}/>Add link</button></div>
        {project.links.map((l,i)=><div className="link-editor" key={i}>{['label','url'].map(key=><input key={key} aria-label={key==='label'?'Link label':'Link URL'} placeholder={key==='label'?'GitHub / Demo / Blog':'https://…'} value={l[key]} onChange={e=>update('links',project.links.map((v,k)=>k===i?{...v,[key]:e.target.value}:v))}/>)}<button className="icon-btn" aria-label="Remove link" onClick={()=>update('links',project.links.filter((_,k)=>k!==i))}><Trash2 size={17}/></button></div>)}
      </>}
+     {tab==='certificates'&&<CertificateEditor items={draft.certificates||[]} active={active} navigate={navigate} setItems={certificates=>setDraft(d=>({...d,certificates}))} upload={upload}/>}
      {tab==='resume'&&<>
        <h3>Résumé</h3><div className="link-list"><FileButton primary label={r.pdf?'Replace PDF':'Upload résumé PDF'} pdf disabled={!!busy} onFile={files=>upload(files,([j])=>setDraft(d=>({...d,resume:{...d.resume,pdf:j.url,pdfName:j.name}})),true)}/>
        {r.pdf&&<button className="text-btn danger" onClick={()=>{if(confirm('Remove this résumé from the portfolio?')){resume('pdf','');resume('pdfName','')}}}>Remove résumé</button>}</div>

@@ -51,3 +51,28 @@ test('Only the verified owner can edit. Save includes selected media and rejects
   await assert.rejects(publish(data),/expired/)
  }finally{logout()}
 })
+
+test('Certificate uploads, replacement and removal publish only the intended media',async()=>{
+ try{
+  login='arihantmahajan585m'
+  const data=await signIn('github_pat_test')
+  const image=await stageFile(new File([new Uint8Array([1])],'test.jpg',{type:'image/jpeg'}))
+  const pdf=await stageFile(new File(['%PDF-test'],'test.pdf',{type:'application/pdf'}))
+  const c={id:'example',title:'Example',file:image.url}
+  data.certificates=[c]
+  await publish(data)
+  assert.equal(JSON.parse(tree[0].content).certificates[0].file,image.url)
+  assert.ok(tree.some(x=>x.path==='docs'+image.url&&x.sha==='attachment'))
+  // A replacement is staged after the initial save discards unreferenced drafts.
+  const replacement=await stageFile(new File(['%PDF-test'],'replacement.pdf',{type:'application/pdf'}))
+  c.file=replacement.url
+  await publish(data)
+  assert.ok(tree.some(x=>x.path==='docs'+image.url&&x.sha===null))
+  assert.ok(tree.some(x=>x.path==='docs'+replacement.url&&x.sha==='attachment'))
+  assert.ok(!tree.some(x=>x.path==='docs'+pdf.url))
+  data.certificates=[]
+  await publish(data)
+  assert.deepEqual(tree.slice(1),[{path:'docs'+replacement.url,mode:'100644',type:'blob',sha:null}])
+  assert.deepEqual(JSON.parse(tree[0].content).projects,snapshot.projects)
+ }finally{logout()}
+})

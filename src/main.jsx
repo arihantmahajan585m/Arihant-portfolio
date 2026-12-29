@@ -4,6 +4,7 @@ import {ArrowDown,ArrowUpRight,Settings, Github, Linkedin, Mail, Phone, MapPin, 
 import {initial,colors,safeLink,assetLink} from './data.js';
 import './styles.css';
 const Scene=lazy(()=>import('./Scene.jsx'));
+import Certificates from './Certificates.jsx'
 import HeroImage from './HeroImage.jsx'
 import {artFor} from './data.js'
 import {readPortfolio,savePortfolio} from './storage.js'
@@ -32,7 +33,7 @@ function Socials({p}){return <div className="socials">
 </div>}
 function Navigation({p,editable,edit,active}) {
  const [open,setOpen]=useState(false)
- const links=[['home','Home'],['projects','Projects'],['about','About'],['resume','Resume']]
+ const links=[['home','Home'],['projects','Projects'],['certificates','Certificates'],['about','About'],['resume','Resume']]
  useEffect(()=>{const hide=()=>setOpen(false);window.addEventListener('hashchange',hide);return()=>window.removeEventListener('hashchange',hide)},[])
  return <header className="site-nav"><div className="nav-inner">
  <Brand p={p}/>
@@ -101,15 +102,15 @@ function App(){
    }))
   }
   window.addEventListener('hashchange',navigate)
-  if(location.hash)navigate()
+  if(!loading&&location.hash)navigate()
   return()=>window.removeEventListener('hashchange',navigate)
- },[])
+ },[loading])
  useEffect(()=>{
    if(resume){setActive('resume');return}
-   const scroll=()=>{let anchor='home';for(const id of ['projects','about','contact']){if(document.getElementById(id)?.getBoundingClientRect().top<window.innerHeight*.38)anchor=id}setActive(anchor)}
+   const scroll=()=>{let anchor='home';for(const id of ['projects','certificates','about','contact']){if(document.getElementById(id)?.getBoundingClientRect().top<window.innerHeight*.38)anchor=id}setActive(anchor)}
    window.addEventListener('scroll',scroll,{passive:true});scroll()
    return()=>window.removeEventListener('scroll',scroll)
- },[resume])
+ },[resume,loading])
  useEffect(()=>{document.title=data.profile.name+' — '+(resume?'Resume':data.profile.role)},[data.profile.name,data.profile.role,resume])
  useEffect(()=>{if(!toast)return;const id=setTimeout(()=>setToast(''),3300);return()=>clearTimeout(id)},[toast])
  async function save(payload){
@@ -118,7 +119,7 @@ function App(){
    if(filter&&!payload.domains.includes(filter))setFilter('')
  }
  useEffect(()=>{if(loading)return
-   const open=()=>{const tab={'#home-image':'hero','#settings':'profile','#manage-projects':'projects','#manage-resume':'resume'}[location.hash];if(tab){if(!editable){setAuth(true);return}setEditor(tab);history.replaceState(null,'',location.pathname+location.search+(tab==='resume'?'#resume':tab==='projects'?'#projects':'#home'));setResume(tab==='resume')}}
+   const open=()=>{const tab={'#home-image':'hero','#settings':'profile','#manage-certificates':'certificates','#manage-projects':'projects','#manage-resume':'resume'}[location.hash];if(tab){if(!editable){setAuth(true);return}setEditor(tab);history.replaceState(null,'',location.pathname+location.search+(tab==='resume'?'#resume':tab==='projects'?'#projects':tab==='certificates'?'#certificates':'#home'));setResume(tab==='resume')}}
    open();window.addEventListener('hashchange',open);return()=>window.removeEventListener('hashchange',open)
  },[editable,loading])
  useEffect(()=>{if(!editor&&editable)discardFiles(data)},[editor,editable,data])
@@ -142,11 +143,12 @@ function App(){
  <HeroImage projects={data.projects} select={setSelected} profile={p} paused={paused} setPaused={changeMotion} edit={editable?()=>setEditor('hero'):null}/>
  </div></section>
  <Work edit={editable?setEditor:null} data={data} select={setSelected} filter={filter} choose={setFilter}/>
+ <Certificates items={data.certificates} edit={editable?setEditor:null}/>
  <About data={data}/><ContactSection p={p}/>
  </main>}
  <footer className="site-footer"><div className="wrap footer-inner"><Brand p={p}/><div>{editable&&<button className="text-btn" onClick={()=>setEditor('profile')}><Settings size={17}/>Edit portfolio</button>}<a className="text-btn" href="#home">Home</a></div></div></footer>
  {selected&&<ProjectDetail p={selected} onClose={()=>setSelected(null)} motion={!paused}/>}
- {auth&&!editable&&<SignIn Modal={Modal} close={()=>{setAuth(false);history.replaceState(null,'',location.pathname)}} done={content=>{setData(content);setAuth(false);setEditable(true);setEditor('profile');setFilter('')}}/>}
+ {auth&&!editable&&<SignIn Modal={Modal} close={()=>{setAuth(false);history.replaceState(null,'',location.pathname)}} done={content=>{setData(content);setAuth(false);setEditable(true);setEditor(location.hash==='#manage-certificates'?'certificates':'profile');setFilter('')}}/>}
  {editable&&editor&&<Suspense fallback={<div className="toast">Opening editor…</div>}><Editor Modal={Modal} initialTab={editor} data={data} onClose={()=>setEditor('')} onSave={save}/></Suspense>}
  {toast&&<div className="toast" role="status"><Check size={18}/>{toast}</div>}
  </>
