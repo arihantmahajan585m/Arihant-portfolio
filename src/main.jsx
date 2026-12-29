@@ -43,7 +43,7 @@ function Navigation({p,editable,edit,active}) {
  </div></header>
 }
 function ProjectCard({p,onOpen,edit}){
- const custom=assetLink(p.thumbnail)||assetLink(p.images?.[0])
+ const custom=assetLink(p.thumbnail)
  return <article className="project-card">
  <button onClick={()=>onOpen(p)} aria-label={'View '+p.name+' case study'}>
  <div className="project-art"><img src={artFor(p)} alt={custom?p.name+' project screenshot':''} loading="lazy"/></div>
