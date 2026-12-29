@@ -1,11 +1,9 @@
 // No credentials are bundled or persisted. Only the published origin can open an editing session.
 const owner='arihantmahajan585m',repository='Arihant-portfolio'
 const repo='/repos/'+owner+'/'+repository
-const amplifyOrigin=import.meta.env?.VITE_AMPLIFY_ORIGIN||''
-const githubOrigin='https://arihantmahajan585m.github.io'
-export const editorOrigin=amplifyOrigin||githubOrigin
-export const editorURL=editorOrigin+(amplifyOrigin?'/':'/Arihant-portfolio/')+'#settings'
-export const allowedOrigin=()=>window.top===window.self&&((!!amplifyOrigin&&location.origin===amplifyOrigin&&location.pathname==='/')||(!amplifyOrigin&&location.origin===githubOrigin&&location.pathname.startsWith('/Arihant-portfolio/')))
+export const editorOrigin='https://arihantmahajan585m.github.io'
+export const editorURL=editorOrigin+'/Arihant-portfolio/#settings'
+export const allowedOrigin=()=>window.top===window.self&&location.origin===editorOrigin&&location.pathname==='/Arihant-portfolio/'
 const mediaKey=/^\/api\/media\/[a-f0-9-]+\.(?:png|jpg|webp|gif|avif|pdf)$/
 let access='',base='',previous=null
 const files=new Map()
