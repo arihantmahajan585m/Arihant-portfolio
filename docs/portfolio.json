@@ -46,9 +46,20 @@
       "visual": "forecast",
       "color": "#0465d8",
       "achievement": "1st Place · National AI Hackathon 2026",
-      "images": [],
-      "video": "",
-      "links": []
+      "images": [
+        "/api/media/60ed6309-0de0-4942-b88f-5fb8b4e115ea.jpg"
+      ],
+      "video": "https://drive.google.com/file/d/1o6GYYcmfoq8Lt7CojpPFbtzKbjEoGqCd/view",
+      "links": [
+        {
+          "label": "Live",
+          "url": "https://ai-forecast-engine.vercel.app/"
+        },
+        {
+          "label": "Github",
+          "url": "https://github.com/arihantmahajan585m/AI-Forecast-Engine"
+        }
+      ]
     },
     {
       "id": "super",
