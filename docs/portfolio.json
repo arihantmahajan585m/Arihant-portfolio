@@ -1,0 +1,132 @@
+{
+  "profile": {
+    "name": "Arihant Mahajan",
+    "role": "AI Engineer",
+    "headline": "I build AI agents, forecasting tools, and automation that help teams make better decisions.",
+    "bio": "I’m a final-year Computer Science & Engineering student at Walchand Institute of Technology, Solapur. I’m interested in how AI agents use memory, retrieve evidence, and make their reasoning useful to the people making decisions.",
+    "location": "India",
+    "email": "arihantmahajan156@gmail.com",
+    "phone": "",
+    "photo": "/api/media/c00b4a52-3a03-4ed5-9520-fc245b6afcd9.jpg",
+    "github": "https://github.com/arihantmahajan585m",
+    "linkedin": "https://www.linkedin.com/in/arihant-m-b2867237a/",
+    "availability": "Open to opportunities",
+    "achievement": "1st Place · National AI Hackathon 2026",
+    "heroImage": "/api/media/5fcad1d4-8562-4fca-9b2a-48945fc8b4a6.jpg",
+    "heroSource": "3d",
+    "heroFit": "contain",
+    "heroX": 50,
+    "heroY": 50,
+    "heroZoom": 100
+  },
+  "domains": [
+    "Agentic AI",
+    "AI Automation",
+    "Machine Learning"
+  ],
+  "projects": [
+    {
+      "id": "legitsiq",
+      "name": "LEGITSIQ-AI",
+      "domain": "Agentic AI",
+      "tagline": "Forecast revenue and identify deals at risk using CRM data.",
+      "description": "Built an agent that uses CRM activity to forecast revenue, flag at-risk deals, and recommend the next step for each deal.",
+      "problem": "Sales teams need reliable forecasts and early warning of deals at risk.",
+      "solution": "Analyzes CRM deal stage, amount, close date, activity and engagement to produce weighted forecasts, confidence ranges and actionable risk rankings.",
+      "stack": "Agentic AI, LLMs, Predictive Analytics",
+      "visual": "forecast",
+      "color": "#0465d8",
+      "achievement": "1st Place · National AI Hackathon 2026",
+      "images": [],
+      "video": "",
+      "links": []
+    },
+    {
+      "id": "super",
+      "name": "SUPER-MCP",
+      "domain": "Agentic AI",
+      "tagline": "Track civic issues from the first report to verified resolution.",
+      "description": "Built a civic reporting platform that gathers sources, identifies conflicting evidence, and requires a human reviewer to verify each resolution.",
+      "problem": "Civic reports can lack reliable evidence, clear ownership and verifiable closure.",
+      "solution": "Validates reports, collects source citations with OloStep, generates grounded assessments and supports human-approved closure with evidence.",
+      "stack": "Next.js, TypeScript, Supabase, PostgreSQL, MCP",
+      "visual": "network",
+      "color": "#6f45cf",
+      "achievement": "",
+      "images": [],
+      "video": "",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/arihantmahajan585m/SUPER-MCP"
+        },
+        {
+          "label": "Live demo",
+          "url": "https://super-owpe8j01u-aayusathi.vercel.app/"
+        }
+      ]
+    },
+    {
+      "id": "nirgrantha",
+      "name": "Nirgrantha",
+      "domain": "Agentic AI",
+      "tagline": "Turn meeting notes into tasks and catch conflicting decisions.",
+      "description": "Created a meeting assistant that remembers decisions, flags conflicts across meetings, and sends action items to Slack.",
+      "problem": "Decisions and action items get lost across meetings.",
+      "solution": "Captures meeting context, detects conflicts across discussions and delivers tasks and digests with persistent memory.",
+      "stack": "Agentic AI, Slack, Google OAuth, Web Speech API",
+      "visual": "memory",
+      "color": "#007b80",
+      "achievement": "",
+      "images": [],
+      "video": "",
+      "links": []
+    },
+    {
+      "id": "finder",
+      "name": "AI Internship Finder",
+      "domain": "AI Automation",
+      "tagline": "Find, filter, and rank internship openings automatically.",
+      "description": "Automated internship searches with Python and GitHub Actions. Used Gemini to rank opportunities and saved results in Google Sheets.",
+      "problem": "Manual internship searches take time and yield repetitive, irrelevant results.",
+      "solution": "Uses scheduled Python and n8n automation, filters listings, ranks relevant roles and keeps a structured tracker.",
+      "stack": "Python, n8n, Gemini, GitHub Actions, Google Sheets",
+      "visual": "automation",
+      "color": "#bd4b10",
+      "achievement": "",
+      "images": [],
+      "video": "",
+      "links": [
+        {
+          "label": "GitHub repository",
+          "url": "https://github.com/arihantmahajan585m/ai-internship-finder"
+        }
+      ]
+    },
+    {
+      "id": "trading",
+      "name": "Stock Trading Decision System",
+      "domain": "Machine Learning",
+      "tagline": "Compare SARSA and Dyna-Q in a simulated trading environment.",
+      "description": "Compared SARSA and Dyna-Q on simulated trades, tracking how quickly rewards converged for buy, sell, and hold decisions.",
+      "problem": "Explore how different reinforcement learning techniques learn sequential decisions under changing signals.",
+      "solution": "Compare reward convergence and trading efficiency in a simulated environment using SARSA and Dyna-Q.",
+      "stack": "Python, Reinforcement Learning, SARSA, Dyna-Q",
+      "visual": "forecast",
+      "color": "#4060d5",
+      "achievement": "",
+      "images": [],
+      "video": "",
+      "links": []
+    }
+  ],
+  "resume": {
+    "summary": "Final-year Computer Science & Engineering student building AI agents and retrieval systems. Won the National AI Hackathon 2026 with a revenue forecasting agent.",
+    "skills": "Python, Agentic AI, LLMs, RAG, MCP, FastAPI, SQL, Git, Docker, n8n, GitHub Actions",
+    "education": "B.Tech · Computer Science & Engineering\nWalchand Institute of Technology (WIT), Solapur\nFinal year",
+    "experience": "",
+    "achievements": "1st Place — National AI Hackathon 2026",
+    "pdf": "/api/media/10fcc2bf-5531-48a5-a33c-9b1519e418f8.pdf",
+    "pdfName": "Arihant_Mahajan_Resume.pdf"
+  }
+}

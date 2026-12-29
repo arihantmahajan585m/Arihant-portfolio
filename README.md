@@ -1,20 +1,27 @@
-# Arihant Mahajan · AI engineering portfolio
+# Arihant Mahajan — AI portfolio
 
-A personal 3D portfolio built with React, Three.js, React Three Fiber and PDF.js. GitHub Pages serves the completed site from **main → /docs**. There is no hosted database or ChatGPT dependency.
+React, Three.js, React Three Fiber and PDF.js. The portfolio is intended for AWS Amplify Hosting, connected to this repository's main branch.
 
-## Editing the site
+## Deploy to AWS Amplify
 
-Open **Owner sign in** in the site footer or go to the [editor](https://arihantmahajan585m.github.io/Arihant-portfolio/#settings). Only the owner of this repository can publish changes through the editor.
+Choose the Basic ($0/month) plan if available in your account. Do not enable a paid plan, overages, custom domain purchase, or additional AWS services solely for this site. Connect only this repository in the Amplify GitHub app. Select branch main. The build settings are already provided in amplify.yml. Amplify serves docs after the production build.
 
-1. Create a short-lived **fine-grained GitHub token** for **Only select repositories → Arihant-portfolio** with **Contents → Read and write**. Keep all other optional permissions off.
-2. Paste it only in the owner dialog on your own GitHub Pages site. The editor sends it directly to GitHub's API. It is kept in memory until you sign out or reload. Never put a token into a public file, a portfolio field, or chat.
-3. Choose **Edit profile** for contact information, photo, introduction, education and skills. Use **Projects → New section** to create a domain, then add projects there with their own thumbnails, galleries, videos and links. The **Resume** page displays the PDF you upload. Use **Replace PDF** to change it.
-4. **Save changes** makes a commit on main. GitHub Pages then rebuilds the public site. Reload after deployment to see what visitors see. Download backups from **Edit profile → Backup** before making major changes.
+The build configures the owner editor for the app's exact default HTTPS domain (main.<app ID>.amplifyapp.com), and never requires AWS credentials in the frontend. GitHub Pages is also supported by a regular local build.
 
-Only publish information you want publicly accessible. Anyone can view the static files, portfolio JSON, résumé, and project media. Removing an upload from the current site does not erase it from Git history. Personal access tokens must never be included in the repository.
+## Edit your portfolio
+
+Visit the deployed site in its own browser tab and click **Owner sign in** in the footer (or add #settings to the site URL).
+1. Create a short-lived fine-grained GitHub token for **Only select repositories → Arihant-portfolio** with **Contents → Read and write**. Leave other optional permissions off.
+2. Enter it only in the actual portfolio's owner dialog. It is sent directly to GitHub and kept in memory for the active session only. Never share the token, commit it, or paste it in a chat.
+3. Manage profile settings and the home image, project domains, thumbnails, galleries, video links, and resume PDF.
+4. Save Changes commits updated portfolio data and referenced uploads to main. Amplify's automatic branch deployment publishes them.
+
+The public site displays your public information. GitHub verifies write permissions and the owner identity. Deleting old media from the site does not purge Git history. Visitors never have write access.
+
+## Storage
+
+Profile and projects: docs/portfolio.json. Images and PDF files: docs/api/media/. All persistent portfolio data is owned by the repository. No AWS database or other backend is required. Keep the portfolio backup and GitHub repository.
 
 ## Development
 
-Use Node.js 22 or newer. Run `npm ci`, then `npm run dev` for a local preview. Owner login is disabled on other origins. Run `npm test` for local storage adapter tests. Run `npm run build` and commit the updated `docs` directory to publish code changes. The build preserves `docs/portfolio.json` and `docs/api/media`.
-
-You can also update the portfolio data directly in [docs/portfolio.json](docs/portfolio.json) and commit media in [docs/api/media](docs/api/media). Attachments are served relative to the repository path.
+Node.js 22+, npm ci, npm test, npm run dev, npm run build. The build preserves docs/portfolio.json and uploaded files. When working on the default Amplify domain, use the supplied amplify.yml rather than a custom build command.
