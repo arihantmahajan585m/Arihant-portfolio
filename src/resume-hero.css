@@ -72,3 +72,37 @@
  .resume-impact{top:4%;right:-1%}.resume-awards{bottom:5%;left:-1%}
  .proof-links button svg{width:2.85cqw;height:2.85cqw}
 }
+
+/* Keep the original upload intact and show the backdrop through the white studio background. */
+.hero:has(.resume-orbit){
+ background:radial-gradient(ellipse 46% 90% at 92% 92%,#d4ceff,transparent 92%),
+ radial-gradient(ellipse 55% 92% at 72% 22%,#badfff,transparent 94%),
+ linear-gradient(115deg,#edf6ff,#dceeff 62%,#dae6ff);
+}
+.resume-portrait:before{
+ content:"";position:absolute;inset:1.65%;border-radius:50%;
+ background:radial-gradient(ellipse at 38% 75%,#dcf6ff 5%,#9edaff 42%,#71acfa 72%,#8480f8);
+}
+.resume-portrait>span{position:relative;color:#123574}
+.resume-portrait img{background:transparent}
+.resume-orbit:has(.resume-research){margin-bottom:9%}
+.resume-orbit:has(.resume-research) .resume-impact{top:1.5%}
+.resume-orbit:has(.resume-research) .resume-awards{bottom:16%;left:-2%}
+.resume-research{right:0;top:87%;max-width:65%;background:linear-gradient(118deg,#eff1fffa,#e3e9fffa);border-color:#fff}
+.resume-awards{background:linear-gradient(118deg,#fffaf0fa,#f4f7fffa)}
+.resume-impact{background:linear-gradient(118deg,#f4fbfffa,#dfeffffa)}
+.paper-icon{color:#5635c4;background:linear-gradient(135deg,#e1dbff,#c5bcff)}
+.resume-research:hover{box-shadow:0 2cqw 6cqw -1.1cqw #493ac748,0 0 0 1px #9793ed}
+.resume-orbit:has(.resume-research) .proof-pause{right:0;bottom:20%}
+.resume-orbit:has(.resume-research) .orbit-tiny{left:24%;bottom:5%}
+.hero-media:has(.resume-research)>.hero-edit{bottom:0;left:0;transform:none}
+.hero-demo .resume-orbit:has(.resume-research){margin-block:4% 9%}
+@container(max-width:440px){
+ .resume-orbit .resume-impact,.resume-orbit .resume-awards,.resume-orbit .resume-research{padding:2.25cqw 2.6cqw;gap:1.7cqw}
+ .resume-orbit .proof-lines strong{font-size:3.8cqw}
+ .resume-orbit .proof-links,.resume-orbit .proof-lines>span{font-size:3.1cqw}
+ .resume-orbit .resume-awards{max-width:69%}
+}
+@media(max-width:720px){
+ .hero-media:has(.resume-research)>.hero-edit{position:relative;margin:18px auto 0}
+}

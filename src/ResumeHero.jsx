@@ -1,10 +1,12 @@
 import React from 'react'
-import {ArrowUpRight,TrendingDown,Trophy,Pause,Play} from 'lucide-react'
+import {ArrowUpRight,TrendingDown,Trophy,Pause,Play,BookOpen} from 'lucide-react'
 import {assetLink} from './data.js'
 import './resume-hero.css'
 
 export default function ResumeHero({profile,projects=[],select,paused,setPaused,preview=false}){
  const photo=assetLink(profile.photo)
+ const paper=assetLink(profile.paperUrl)
+ const maskId='portrait-'+React.useId().replace(/[^a-z0-9_-]/gi,'')
  const featured=[profile.highlightProjectA,profile.highlightProjectB]
    .filter((id,i,ids)=>id && ids.indexOf(id)===i)
    .map(id=>projects.find(p=>p.id===id)).filter(Boolean)
@@ -27,7 +29,12 @@ export default function ResumeHero({profile,projects=[],select,paused,setPaused,
     <span className="orbit-marker orbit-sky"/><span className="orbit-marker orbit-tiny"/>
    </div>
    <div className="resume-portrait">
-    {photo?<img alt={profile.name} src={photo} fetchPriority={preview?'auto':'high'} decoding="async" />:
+    {photo&&profile.portraitTint&&<svg width="0" height="0" aria-hidden="true" style={{position:'absolute'}}>
+     <defs><filter id={maskId} colorInterpolationFilters="sRGB">
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -4 -10 -4 0 17.9"/>
+     </filter></defs>
+    </svg>}
+    {photo?<img alt={profile.name} src={photo} style={profile.portraitTint?{filter:'url(#'+maskId+')'}:undefined} fetchPriority={preview?'auto':'high'} decoding="async" />:
     <span>{profile.name.split(/\s+/).slice(0,2).map(s=>s[0]).join('')}</span>}
    </div>
    {profile.impactTitle&&<Metric className="resume-proof resume-impact" href={preview?undefined:'#resume'} title={preview?undefined:'Read the experience section of my résumé'}>
@@ -42,6 +49,11 @@ export default function ResumeHero({profile,projects=[],select,paused,setPaused,
        <button key={p.id} type="button" aria-label={'Open '+p.name+' case study'} onClick={()=>select(p)}>{p.name}<ArrowUpRight aria-hidden="true"/></button>)}</div>}
     </div>
    </div>}
+   {profile.paperTitle&&<Metric className="resume-proof resume-research" href={preview?undefined:paper||'#resume'} target={!preview&&paper?'_blank':undefined} rel="noreferrer" title={preview?undefined:paper?'View research paper':'See Awards and Research on my résumé'}>
+    <span className="proof-icon paper-icon"><BookOpen aria-hidden="true"/></span>
+    <span className="proof-lines"><strong>{profile.paperStatus||'Research paper'}</strong><span>{profile.paperTitle}</span></span>
+    <ArrowUpRight aria-hidden="true" className="proof-arrow"/>
+   </Metric>}
    {!preview&&<button type="button" className="pause proof-pause" onClick={e=>{reset(e);setPaused(!paused)}} aria-label={paused?'Play animation':'Pause animation'}>{paused?<Play size={15} fill="currentColor"/>:<Pause size={15} fill="currentColor"/>}</button>}
  </div>
 }

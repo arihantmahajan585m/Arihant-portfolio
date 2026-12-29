@@ -84,6 +84,7 @@ export default function Editor({initialTab,data,onClose,onSave,Modal}){
  async function save(){
   if(!p.name.trim()){navigate('profile');setError('Your name is required.');return}
   if(p.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)||!validURL(p.linkedin)||!validURL(p.github)||p.photo&&!assetLink(p.photo)){navigate('profile');setError('Check your email address, photo and profile links. Use full URLs starting with https://.');return}
+  if(!validURL(p.paperUrl)){navigate('hero');setError('Enter a full link to your paper starting with https:// or leave it blank.');return}
   if(p.heroSource==='upload'&&!assetLink(p.heroImage)){navigate('hero');setError('Upload an image or choose the 3D artwork.');return}
   if(p.heroSource==='photo'&&!assetLink(p.photo)){navigate('profile');setError('Upload a profile photo or select 3D artwork under Home image.');return}
   const invalid=projects.find(q=>!q.name.trim()||!domains.includes(q.domain)||q.thumbnail&&!assetLink(q.thumbnail)||!validURL(q.video)||q.links.some(l=>!l.url.trim()||!validURL(l.url)))

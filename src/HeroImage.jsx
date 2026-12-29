@@ -35,6 +35,13 @@ export function HeroSettings({p,change,picker,projects=[]}){
  <div className="hero-demo">{p.heroSource==='highlights'?<ResumeHero preview profile={p} projects={projects}/>:source?<Crop key={source} source={source} profile={p}/>:<img alt={p.heroSource==='neural'?'AI neural core':'Original 3D artwork'} src={p.heroSource==='neural'?neuralImage:import.meta.env.BASE_URL+'art/sculpture.webp'}/>}</div>
  {p.heroSource==='highlights'&&<>
  <p className="help">This layout uses your profile photo. Edit these highlights when your résumé changes.</p>
+ <label className="field"><span>Portrait background</span><select value={p.portraitTint?'blue':'original'} onChange={e=>change('portraitTint',e.target.value==='blue')}><option value="blue">Blue gradient for white backgrounds</option><option value="original">Original photo</option></select></label>
+ <div className="field-grid">
+  <label className="field"><span>Research paper title</span><input maxLength={90} placeholder="Leave blank to hide" value={p.paperTitle||''} onChange={e=>change('paperTitle',e.target.value)}/></label>
+  <label className="field"><span>Research status</span><select value={p.paperStatus||'Research paper'} onChange={e=>change('paperStatus',e.target.value)}>{['Research paper','Paper presented','Published paper'].map(s=><option key={s}>{s}</option>)}</select></label>
+  <label className="field"><span>Paper link (optional)</span><input type="url" placeholder="https://doi.org/…" value={p.paperUrl||''} onChange={e=>change('paperUrl',e.target.value.trim())}/></label>
+ </div>
+ <p className="help">Without a paper link, the research card opens your résumé.</p>
  <div className="field-grid">{[['impactTitle','Impact headline',34],['impactContext','Experience',45],['awardTitle','Award headline',34]].map(([field,label,max])=><label className="field" key={field}><span>{label}</span><input maxLength={max} value={p[field]||''} onChange={e=>change(field,e.target.value)}/></label>)}
  {['highlightProjectA','highlightProjectB'].map((field,i)=><label key={field} className="field"><span>Featured project {i+1}</span><select value={p[field]||''} onChange={e=>change(field,e.target.value)}><option value="">None</option>{projects.map(q=><option key={q.id} value={q.id}>{q.name}</option>)}</select></label>)}</div>
  </>}
