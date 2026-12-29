@@ -90,7 +90,7 @@
     },
     {
       "id": "nirgrantha",
-      "name": "SAGA",
+      "name": "Nirgrantha",
       "domain": "Agentic AI",
       "tagline": "Turn meeting notes into tasks and catch conflicting decisions.",
       "description": "Created a meeting assistant that remembers decisions, flags conflicts across meetings, and sends action items to Slack.",
