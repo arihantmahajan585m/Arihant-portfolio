@@ -100,9 +100,20 @@
       "visual": "memory",
       "color": "#007b80",
       "achievement": "",
-      "images": [],
-      "video": "",
-      "links": []
+      "images": [
+        "/api/media/6ad54791-1bd1-4897-b3ee-eccaf45e0429.jpg"
+      ],
+      "video": "https://drive.google.com/file/d/1tCK9oWXPC80yzPqpVzLztxrsC1upz96g/view",
+      "links": [
+        {
+          "label": "Live",
+          "url": "https://agentic-ai-inky-gamma.vercel.app/"
+        },
+        {
+          "label": "Github",
+          "url": "https://github.com/arihantmahajan585m/AGENTIC-AI"
+        }
+      ]
     },
     {
       "id": "finder",
