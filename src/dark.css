@@ -1,0 +1,72 @@
+/* Keep the owner tools, original documents and printed pages in their own colors. */
+@media screen {
+  :root { background: #000; }
+  main, .site-nav, .site-footer, .modal:has(> .detail-hero) {
+    color-scheme: dark;
+    --ink: #f6f8fc;
+    --text: #bdc7d5;
+    --line: #292e36;
+    --ice: #101318;
+    --blue: #79b4ff;
+    --action: #0961dc;
+    --edge: #434b58;
+    color: var(--ink);
+    background: #000;
+    border-color: var(--line);
+  }
+
+  .site-nav { background: rgb(0 0 0 / 94%); }
+  .site-nav .nav-links, .hero, .hero:has(.resume-orbit), .about, .resume-page {
+    background: #000;
+  }
+  .about, .contact { border-top: 1px solid var(--line); }
+  .hero h1 strong {
+    background-image: linear-gradient(105deg, #69bcff, #639cff 50%, #b09aff);
+  }
+  .availability, .hero-copy > p, .hero-meta, .socials, .project-info p,
+  main .proof-lines > span, main .proof-arrow, .detail-content .lead,
+  .credential-empty p, .resume-page .help { color: var(--text); }
+  .hero-meta > span { border-color: var(--edge); }
+  main .more, main .text-btn, main .proof-links, .project-domain,
+  .winner, .domain-label { color: var(--blue); }
+  .inline-award { color: #ffcc75; }
+  main .metric-icon { background: #0c2341; color: var(--blue); }
+  main .winners-icon { background: #30220b; color: #ffcc75; }
+  main .paper-icon { background: #221a3e; color: #bda6ff; }
+
+  :is(main, .site-nav) .primary, .filters button[aria-pressed=true] {
+    background: var(--action);
+    border-color: var(--action);
+  }
+  :is(main, .site-nav) .primary:hover { background: #074fb9; }
+  :is(main, .site-nav, .modal:has(> .detail-hero)) :is(.secondary, .icon-btn, .pause),
+  .filters button {
+    color: var(--ink);
+    background: var(--ice);
+    border-color: var(--edge);
+  }
+  :is(main, .site-nav, .modal:has(> .detail-hero)) :is(.secondary, .icon-btn, .pause):hover,
+  .filters button[aria-pressed=false]:hover {
+    color: var(--blue);
+    background: #101e31;
+    border-color: var(--blue);
+  }
+  .tags span, .credential, .credential-empty, .credential-art, .detail-hero,
+  .resume-empty, .resume-page .pdf-view, .resume-page .pdf-bar {
+    background: var(--ice);
+    border-color: var(--line);
+  }
+  .tags span, .resume-page .pdf-bar > span { color: var(--ink); }
+  .credential-art, .credential-empty { color: var(--blue); background: #0c192b; }
+  .resume-page .paper-window p { color: #43566a; }
+  .modal-back { background: rgb(0 0 0 / 75%); }
+
+  @media (max-width: 1120px) {
+    .contact .links { justify-content: flex-start; }
+  }
+  @media (max-width: 640px) {
+    .contact .links { gap: 12px; }
+    .contact .primary { width: 100%; padding-inline: 10px; }
+    .contact .secondary { flex: 1 0 auto; padding-inline: 12px; }
+  }
+}

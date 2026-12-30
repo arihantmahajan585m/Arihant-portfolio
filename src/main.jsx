@@ -13,6 +13,7 @@ import {logout,discardFiles} from './github.js'
 import SignIn from './SignIn.jsx'
 import ResumePage from './Resume.jsx'
 import './editor.css'
+import './dark.css'
 const Editor=lazy(()=>import('./Editor.jsx'))
 function LightweightScene({model='network'}){return <img className="detail-poster" alt="" src={import.meta.env.BASE_URL+'art/'+model+'.webp'}/>}
 function AdaptiveScene({color='#9cfddb',model='network',compact=false,enabled=true}){const [graphics,setGraphics]=useState(false);useEffect(()=>{const m=matchMedia('(prefers-reduced-motion: reduce), (max-width: 700px)');const update=()=>setGraphics(!m.matches);update();m.addEventListener('change',update);return()=>m.removeEventListener('change',update)},[]);return enabled&&graphics?<Suspense fallback={<LightweightScene color={color} model={model}/>}><Scene color={color} model={model} compact={compact} enabled/></Suspense>:<LightweightScene color={color} model={model}/>}
@@ -80,9 +81,17 @@ function About({data}){const {profile:p,resume:r}=data
  {r.skills&&<><h3>Skills & tools</h3><div className="tags">{tags(r.skills).map((t,i)=><span key={i}>{t}</span>)}</div></>}</div>
  </div></section>
 }
-function ContactSection({p}){return <section className="contact wrap" id="contact">
- <div><h2>Get in touch</h2><p>{p.availability}</p></div><div className="links">{p.email&&<a className="button primary" href={'mailto:'+p.email}><Mail size={18}/>{p.email}</a>}{p.linkedin&&<a href={safeLink(p.linkedin)} target="_blank" rel="noreferrer" className="button secondary"><Linkedin size={17}/>LinkedIn</a>}{p.phone&&<a className="button secondary" href={'tel:'+p.phone}><Phone size={16}/>{p.phone}</a>}</div>
- </section>}
+function ContactSection({p}){
+ return <section className="contact wrap" id="contact">
+  <div><h2>Get in touch</h2><p>{p.availability}</p></div>
+  <div className="links">
+   {p.email&&<a className="button primary" href={'mailto:'+p.email}><Mail size={18}/>{p.email}</a>}
+   {p.linkedin&&<a href={safeLink(p.linkedin)} target="_blank" rel="noreferrer" className="button secondary"><Linkedin size={17}/>LinkedIn</a>}
+   {p.github&&<a href={safeLink(p.github)} target="_blank" rel="noreferrer" className="button secondary"><Github size={17} aria-hidden="true"/>GitHub</a>}
+   {p.phone&&<a className="button secondary" href={'tel:'+p.phone}><Phone size={16}/>{p.phone}</a>}
+  </div>
+ </section>
+}
 function App(){
  const [auth,setAuth]=useState(false)
  const [data,setData]=useState(initial),[editor,setEditor]=useState(''),[selected,setSelected]=useState(null),[filter,setFilter]=useState(''),[editable,setEditable]=useState(false),[loading,setLoading]=useState(true),[status,setStatus]=useState(''),[updated,setUpdated]=useState(''),[paused,setPaused]=useState(()=>localStorage.getItem('orbit-motion')==='off'),[toast,setToast]=useState('')
